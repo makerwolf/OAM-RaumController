@@ -450,4 +450,41 @@
 
     #endif
 
+    #ifdef DEVICE_MAKERWOLF_PRESENCE_SENSOR
+        #define DEVICE_ID "MW-PS"
+        #define DEVICE_NAME "Makerwolf Praesenz Sensor"
+
+        // Standard UP1 Controller pins
+        #define PROG_LED_PIN 6
+        #define PROG_LED_PIN_ACTIVE_ON HIGH
+        #define PROG_BUTTON_PIN 7
+        #define PROG_BUTTON_PIN_INTERRUPT_ON FALLING
+        #define SAVE_INTERRUPT_PIN 5
+
+        // KNX UART (TP interface)
+        #define KNX_SERIAL Serial1
+        #define KNX_UART_NUM 0
+        #define KNX_UART_RX_PIN 1
+        #define KNX_UART_TX_PIN 0
+
+        // HF Radar sensor (LD2412 / LD2450) on UART
+        #define HF_SERIAL Serial2
+        #define HF_SERIAL_SPEED 115200
+        #define HF_TRIGGER_OUT_PIN 9       // LD24x0 OUT pin
+        #define HF_UART_RX_PIN 10    // LD24x0 Rx
+        #define HF_UART_TX_PIN 11    // LD24x0 Tx
+
+        // I2C for lux sensor (unprotected GPIO)
+        #define I2C_WIRE Wire
+        #define I2C_SDA_PIN 24
+        #define I2C_SCL_PIN 25
+
+        // Protected GPIO for general use
+        // GPIO 12-15 are unprotected and only available as Test-Pins on the board
+        // GPIO 16-29 are protected and and connected to a Header
+        #define OPENKNX_BI_GPIO_PINS 18, 19, 20, 21, 12, 13, 14, 15
+        #define OPENKNX_BI_GPIO_COUNT 8
+        #define OPENKNX_BI_ONLEVEL LOW
+    #endif
+
 #endif
